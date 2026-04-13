@@ -1,0 +1,17 @@
+{
+  "trigger_id": "tg_product_price_history",
+  "event": "products.create",
+  "actions": [
+    {
+      "id": "log_price_history",
+      "type": "mongodb",
+      "collection": "price_logs",
+      "operation": "insert",
+      "data": {
+        "product_id": "{{result.id}}",
+        "price": "{{request.body.price}}",
+        "changed_at": "{{env.now}}"
+      }
+    }
+  ]
+}

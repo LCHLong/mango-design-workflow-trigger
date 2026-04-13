@@ -1,0 +1,26 @@
+{
+  "trigger_id": "tg_user_verified",
+  "event": "users.verify",
+  "actions": [
+    {
+      "id": "find_user_info",
+      "type": "mongodb",
+      "collection": "group_members",
+      "operation": "findOne",
+      "query": { "user_id": "{{request.body.user_id}}" },
+      "outputKey": "found_user"
+    },
+    {
+      "id": "log_verification",
+      "type": "mongodb",
+      "collection": "audit_logs",
+      "operation": "insert",
+      "data": {
+        "action": "verify_user",
+        "target": "{{request.body.user_id}}",
+        "user_role_found": "{{actions.found_user.role}}",
+        "timestamp": "{{env.now}}"
+      }
+    }
+  ]
+}

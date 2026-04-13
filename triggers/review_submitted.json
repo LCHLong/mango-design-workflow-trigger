@@ -1,0 +1,17 @@
+{
+  "trigger_id": "tg_update_rating",
+  "event": "reviews.create",
+  "actions": [
+    {
+      "id": "update_product_rating",
+      "type": "mongodb",
+      "collection": "products",
+      "operation": "update",
+      "query": { "_id": "{{request.body.product_id}}" },
+      "data": { 
+        "$set": { "last_rating": "{{request.body.stars}}" },
+        "$inc": { "review_count": 1 }
+      }
+    }
+  ]
+}

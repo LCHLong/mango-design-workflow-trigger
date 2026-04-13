@@ -1,0 +1,14 @@
+{
+  "trigger_id": "tg_inc_comment_count",
+  "event": "comments.create",
+  "actions": [
+    {
+      "id": "increment_post_comments",
+      "type": "mongodb",
+      "collection": "posts",
+      "operation": "update",
+      "query": { "_id": "{{request.body.post_id}}" },
+      "data": { "$inc": { "comment_count": 1 } }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "trigger_id": "tg_campaign_applied",
+  "event": "campaigns.apply",
+  "actions": [
+    {
+      "id": "apply_discount_to_laptops",
+      "type": "mongodb",
+      "collection": "products",
+      "operation": "updateMany",
+      "query": { "category": "Laptop" },
+      "data": {
+        "has_discount": true,
+        "discount_value": "{{request.body.discount}}",
+        "updated_at": "{{env.now}}"
+      }
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "trigger_id": "tg_sms_notification_flow",
+  "event": "notifications.send",
+  "parallel": true,
+  "actions": [
+    {
+      "id": "log_notification_to_db",
+      "type": "mongodb",
+      "collection": "notifications",
+      "operation": "insert",
+      "data": {
+        "sender_id": "{{auth.user_id}}",
+        "recipient": "{{request.body.to}}",
+        "message": "{{request.body.message}}",
+        "status": "pending_delivery",
+        "sent_at": "{{env.now}}"
+      }
+    },
+    {
+      "id": "call_sms_gateway_provider",
+      "type": "http",
+      "method": "POST",
+      "url": "https://api.sms-provider.com/v1/send",
+      "data": {
+        "api_key": "SECRET_KEY_123",
+        "to": "{{request.body.to}}",
+        "msg": "[MangoAds] {{request.body.message}}"
+      },
+      "onFailure": "continue"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "trigger_id": "tg_update_inventory",
+  "event": "orders.create",
+  "actions": [
+    {
+      "id": "reduce_stock",
+      "type": "mongodb",
+      "collection": "products",
+      "operation": "update",
+      "query": { "_id": "{{request.body.product_id}}" },
+      "data": { "$inc": { "stock": -1 } }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "trigger_id": "tg_stats_counted",
+  "event": "stats.count",
+  "actions": [
+    {
+      "id": "count_all_users",
+      "type": "mongodb",
+      "collection": "group_members",
+      "operation": "count",
+      "query": {},
+      "outputKey": "total_members"
+    },
+    {
+      "id": "save_stats",
+      "type": "mongodb",
+      "collection": "daily_stats",
+      "operation": "insert",
+      "data": {
+        "stat_id": "{{result.stat_id}}",
+        "metrics": "total_members",
+        "value": "{{actions.total_members}}",
+        "counted_at": "{{env.now}}"
+      }
+    }
+  ]
+}

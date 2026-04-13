@@ -1,0 +1,17 @@
+{
+  "trigger_id": "tg_data_synced",
+  "event": "data.bulkSync",
+  "actions": [
+    {
+      "id": "bulk_sync_items",
+      "type": "mongodb",
+      "collection": "synced_items",
+      "operation": "bulkWrite",
+      "data": [
+        { "insertOne": { "document": { "sync_key": "A1", "status": "new" } } },
+        { "updateOne": { "filter": { "sync_key": "A2" }, "update": { "$set": { "status": "updated" } }, "upsert": true } },
+        { "deleteOne": { "filter": { "sync_key": "A3" } } }
+      ]
+    }
+  ]
+}

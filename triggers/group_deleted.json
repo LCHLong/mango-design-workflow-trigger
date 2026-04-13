@@ -1,0 +1,13 @@
+{
+  "trigger_id": "tg_after_group_deleted",
+  "event": "groups.delete",
+  "actions": [
+    {
+      "id": "cleanup_members_on_delete",
+      "type": "mongodb",
+      "collection": "group_members",
+      "operation": "delete",
+      "query": { "group_id": "{{request.params.id}}" }
+    }
+  ]
+}

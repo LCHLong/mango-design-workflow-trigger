@@ -1,0 +1,32 @@
+{
+  "trigger_id": "tg_after_group_created",
+  "event": "groups.create",
+  "actions": [
+    {
+      "id": "step_1_add_admin",
+      "type": "mongodb",
+      "collection": "group_members",
+      "operation": "insert",
+      "data": {
+        "group_id": "{{result.id}}",
+        "user_id": "{{auth.user_id}}",
+        "role": "admin",
+        "joined_at": "{{env.now}}"
+      }
+    },
+    {
+      "id": "step_2_add_invited_members",
+      "type": "mongodb",
+      "collection": "group_members",
+      "operation": "insertMany",
+      "dataSource": "request.body.members",
+      "mapping": {
+        "group_id": "{{result.id}}",
+        "user_id": "{{item}}",
+        "role": "member",
+        "joined_at": "{{env.now}}"
+      },
+      "condition": "request.body.members.length"
+    }
+  ]
+}

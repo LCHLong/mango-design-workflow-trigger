@@ -1,0 +1,19 @@
+{
+  "trigger_id": "tg_config_replaced",
+  "event": "configs.replace",
+  "actions": [
+    {
+      "id": "replace_global_config",
+      "type": "mongodb",
+      "collection": "system_configs",
+      "operation": "replace",
+      "query": { "config_key": "GLOBAL_SETTINGS" },
+      "data": {
+        "config_key": "GLOBAL_SETTINGS",
+        "maintenance_mode": "{{request.body.maintenance_mode}}",
+        "admin_email": "admin@mangoads.vnn",
+        "last_updated": "{{env.now}}"
+      }
+    }
+  ]
+}

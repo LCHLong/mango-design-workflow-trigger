@@ -1,0 +1,34 @@
+{
+  "name": "designworkflowtrigger",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test:api": "node --env-file=.env --loader ts-node/esm tests/1-api-suite.ts",
+    "test:advanced": "node --env-file=.env --loader ts-node/esm tests/2-advanced-suite.ts",
+    "test:all": "npm run test:api && npm run test:advanced",
+    "dev": "node --env-file=.env --loader ts-node/esm src/server.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@types/lodash": "^4.17.24",
+    "@types/node": "^25.6.0",
+    "axios": "^1.15.0",
+    "body-parser": "^2.2.2",
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "lodash": "^4.18.1",
+    "mongodb": "^7.1.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^6.0.2"
+  },
+  "devDependencies": {
+    "@types/body-parser": "^1.19.6",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/mongodb": "^4.0.6"
+  }
+}

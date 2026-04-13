@@ -1,0 +1,19 @@
+{
+  "trigger_id": "tg_prefs_updated",
+  "event": "preferences.upsert",
+  "actions": [
+    {
+      "id": "upsert_user_preference",
+      "type": "mongodb",
+      "collection": "user_preferences",
+      "operation": "upsert",
+      "query": { "user_id": "{{request.body.user_id}}" },
+      "data": {
+        "user_id": "{{request.body.user_id}}",
+        "theme": "{{request.body.theme}}",
+        "notifications": "{{request.body.notifications}}",
+        "updated_at": "{{env.now}}"
+      }
+    }
+  ]
+}
