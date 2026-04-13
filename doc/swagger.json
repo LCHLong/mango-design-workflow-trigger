@@ -1,0 +1,228 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Universal Trigger Engine API",
+    "version": "1.0.0",
+    "description": "API Reference cho các tính năng cơ bản và 7 thử nghiệm MongoDB Operations."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000",
+      "description": "Local Development Server"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "UserIdHeader": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-User-ID"
+      },
+      "UserRoleHeader": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-User-Role"
+      }
+    }
+  },
+  "security": [
+    { "UserIdHeader": [], "UserRoleHeader": [] }
+  ],
+  "paths": {
+    "/api/v1/groups": {
+      "post": {
+        "summary": "Tạo nhóm mới",
+        "tags": ["Basic Workflows"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": { "type": "string" },
+                  "members": { "type": "array", "items": { "type": "string" } }
+                }
+              },
+              "example": {
+                "name": "MangoAds Design Team",
+                "members": ["dev_01", "dev_02"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Tạo nhóm thành công" }
+        }
+      }
+    },
+    "/api/v1/groups/{id}": {
+      "delete": {
+        "summary": "Xóa nhóm",
+        "tags": ["Basic Workflows"],
+        "parameters": [
+          { "in": "path", "name": "id", "required": true, "schema": { "type": "string" }, "example": "G_12345" }
+        ],
+        "responses": {
+          "200": { "description": "Xóa thành công" }
+        }
+      }
+    },
+    "/api/v1/users/{id}": {
+      "put": {
+        "summary": "Cập nhật User",
+        "tags": ["Basic Workflows"],
+        "parameters": [
+          { "in": "path", "name": "id", "required": true, "schema": { "type": "string" }, "example": "U_556" }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "type": "object" },
+              "example": { "display_name": "Nguyen Van A" }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Cập nhật thành công" }
+        }
+      }
+    },
+    "/api/v1/products": {
+      "post": {
+        "summary": "Thêm Sản phẩm",
+        "tags": ["E-commerce"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "type": "object" },
+              "example": { "name": "Laptop XPS 15", "price": 2000 }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Thành công" }
+        }
+      }
+    },
+    "/api/v1/orders": {
+      "post": {
+        "summary": "Tạo Đơn hàng",
+        "tags": ["E-commerce"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "type": "object" },
+              "example": { "product_id": "P_999", "total": 2000 }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Thành công" }
+        }
+      }
+    },
+    "/api/v1/campaigns": {
+      "post": {
+        "summary": "Cập nhật Khuyến mãi (updateMany)",
+        "tags": ["Advanced Mongo Ops"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "type": "object" },
+              "example": { "discount": "30%" }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Áp dụng thành công" }
+        }
+      }
+    },
+    "/api/v1/preferences": {
+      "post": {
+        "summary": "Lưu Sở thích (upsert)",
+        "tags": ["Advanced Mongo Ops"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "type": "object" },
+              "example": { "user_id": "U_888", "theme": "dark", "notifications": "enabled" }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Thay đổi thành công" }
+        }
+      }
+    },
+    "/api/v1/reports/sales": {
+      "post": {
+        "summary": "Tạo Báo cáo Bán hàng (aggregate)",
+        "tags": ["Advanced Mongo Ops"],
+        "responses": {
+          "200": { "description": "Báo cáo sinh thành công" }
+        }
+      }
+    },
+    "/api/v1/stats/daily": {
+      "post": {
+        "summary": "Chốt số Cuối ngày (count)",
+        "tags": ["Advanced Mongo Ops"],
+        "responses": {
+          "200": { "description": "Đếm thành công" }
+        }
+      }
+    },
+    "/api/v1/configs": {
+      "put": {
+        "summary": "Ghi đè Cấu hình (replace)",
+        "tags": ["Advanced Mongo Ops"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "type": "object" },
+              "example": { "maintenance_mode": true }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Đổi thành công" }
+        }
+      }
+    },
+    "/api/v1/sync": {
+      "post": {
+        "summary": "Đồng bộ Dữ liệu (bulkWrite)",
+        "tags": ["Advanced Mongo Ops"],
+        "responses": {
+          "200": { "description": "Ghi hàng loạt thành công" }
+        }
+      }
+    },
+    "/api/v1/verify": {
+      "post": {
+        "summary": "Tin cậy Người dùng (findOne)",
+        "tags": ["Advanced Mongo Ops"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "type": "object" },
+              "example": { "user_id": "U_888" }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Kiểm duyệt thành công" }
+        }
+      }
+    }
+  }
+}

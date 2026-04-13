@@ -1,5 +1,8 @@
 # 📖 Bảng Tra cứu API & Trigger DSL
 
+> [!TIP]
+> Hệ thống hiện tại đã hỗ trợ giao diện API trực quan trên trình duyệt thay thế cho Postman. Để xem cách chạy và kiểm thử qua giao diện, vui lòng tham khảo [05-SWAGGER-GUIDE.md](./05-SWAGGER-GUIDE.md).
+
 Tài liệu này tổng hợp toàn diện cấu trúc của các API Endpoint và các kịch bản Trigger tương ứng trong hệ thống.
 
 ---
@@ -33,14 +36,14 @@ Tài liệu này tổng hợp toàn diện cấu trúc của các API Endpoint v
 
 ## 🛠️ Hướng dẫn Kiểm thử nhanh
 
-### 1. Kiểm thử Toàn diện Hệ thống
+### 1. Kiểm thử Tự động toàn bộ Hệ thống
 Hãy chạy tập lệnh gom chung để vừa test API kinh doanh cơ bản, vừa test khả năng chịu tải nâng cao của 12 tính năng MongoDB:
 
 ```bash
 npm run test:all
 ```
 
-### 2. Kiểm thử lẻ từng API
+### 2. Kiểm thử lẻ từng API qua CURL (Dành cho Server ẩn)
 Bạn có thể copy lệnh `curl` mẫu dưới đây để test nhanh một API bất kỳ:
 
 *   **Tạo Order**: `curl -X POST http://localhost:3000/api/v1/orders -H "Content-Type: application/json" -d '{"product_id": "P123"}'`

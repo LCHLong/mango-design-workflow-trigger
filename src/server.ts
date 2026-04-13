@@ -5,6 +5,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { TriggerEngine } from './engine.js';
 import { TriggerDSL, ExecutionContext } from './types.js';
+import swaggerUi from 'swagger-ui-express';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -19,11 +20,28 @@ const app = express();
 const engine = new TriggerEngine(MONGO_URL, MONGO_DB_NAME);
 const triggerRegistry: Map<string, TriggerDSL> = new Map();
 
+// --- SWAGGER CONFIG ---
+const swaggerPath = path.join(__dirname, '../doc/swagger.json');
+let swaggerDocs: any;
+try {
+  swaggerDocs = JSON.parse(fs.readFileSync(swaggerPath, 'utf8'));
+} catch (e) {
+  console.warn("\x1b[33m⚠ Không tìm thấy doc/swagger.json\x1b[0m");
+}
+
 // --- MIDDLEWARES ---
 app.use(bodyParser.json());
 app.use((req, res, next) => {
   console.log(`\x1b[90m[API] ${new Date().toISOString()} | ${req.method} ${req.url}\x1b[0m`);
   next();
+});
+
+// --- SWAGGER & DEFAULT ROUTE ---
+if (swaggerDocs) {
+  app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocs));
+}
+app.get('/', (req, res) => {
+  res.redirect('/api-docs');
 });
 
 // --- ENGINE INITIALIZATION ---
